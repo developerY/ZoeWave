@@ -12,7 +12,7 @@
           <span>5 Active Tiers</span>
         </span>
         <span>•</span>
-        <span>14 Frontier Initiatives</span>
+        <span>{{ companies.length }} Frontier Initiatives</span>
         <span>•</span>
         <span class="text-slate-700 font-medium flex items-center gap-1">
           <span class="material-symbols-outlined text-[14px] text-pink-500">bolt</span>
@@ -30,8 +30,8 @@
     <div class="absolute top-1/2 left-1/3 w-[360px] h-[360px] bg-gradient-to-r from-sky-200/20 via-pink-200/20 to-purple-200/20 rounded-full blur-3xl pointer-events-none -z-0"></div>
 
     <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-        <div class="max-w-3xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-12">
+        <div class="flex-1 min-w-0 max-w-3xl">
           <div class="flex flex-wrap items-center gap-3 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-100/90 via-purple-100/80 to-sky-100/90 border border-pink-200 shadow-xs text-slate-800">
               <span class="material-symbols-outlined text-[18px] text-pink-500">rocket_launch</span>
@@ -57,7 +57,7 @@
             </a>
             <a routerLink="/companies" 
                class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-label-md font-medium transition-colors flex items-center gap-2 cursor-pointer shadow-xs">
-              <span>All 14 Companies</span>
+              <span>All {{ companies.length }} Companies</span>
               <span class="material-symbols-outlined text-[18px] text-pink-500">grid_view</span>
             </a>
             <a routerLink="/believe" 
@@ -68,33 +68,57 @@
           </div>
         </div>
 
-        <!-- Telemetry Pod -->
-        <div class="w-full lg:w-80 bg-white/95 rounded-3xl p-6 shadow-[0_8px_32px_rgba(236,72,153,0.1)] border border-pink-200/70 flex flex-col gap-4">
-          <div class="flex items-center justify-between">
-            <span class="font-label-sm text-slate-800 uppercase tracking-wider font-semibold flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-[16px] text-pink-500">radar</span>
-              <span>Thesis Telemetry</span>
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white font-label-sm font-semibold text-xs shadow-xs">LIVE</span>
+        <!-- Company Categories Overview Info Card -->
+        <aside aria-label="Portfolio Company Categories"
+               class="w-full lg:w-[460px] xl:w-[510px] shrink-0 rounded-3xl overflow-hidden bg-white/95 border border-pink-200/80 shadow-[0_12px_36px_rgba(236,72,153,0.10)] flex flex-col">
+          <div class="h-1.5 w-full bg-pastel-rainbow"></div>
+
+          <div class="p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 border-b border-pink-100 pb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-500/15 via-purple-500/15 to-sky-500/15 border border-pink-200/70 flex items-center justify-center text-pink-600">
+                  <span class="material-symbols-outlined text-[18px]">category</span>
+                </div>
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900 tracking-tight leading-tight">Company Categories</h2>
+                  <p class="text-[11px] text-slate-500 font-medium">{{ companyCategories.length }} Industry Sectors</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700">
+                {{ companies.length }} Ventures
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              @for (cat of companyCategories; track cat.id) {
+                <button type="button"
+                        (click)="jumpToCategoryCompany(cat.leadCompanyId)"
+                        class="group text-left p-2.5 rounded-2xl bg-slate-50/70 hover:bg-pink-50/70 border border-slate-200/80 hover:border-pink-300/80 transition-all flex items-center gap-2.5 cursor-pointer shadow-xs">
+                  <div class="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
+                       [class]="cat.accentClass">
+                    <span class="material-symbols-outlined text-[17px]">{{ cat.icon }}</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-start justify-between gap-1.5">
+                      <span class="text-xs font-bold text-slate-800 group-hover:text-slate-950 leading-snug">{{ cat.label }}</span>
+                      <span class="text-[10px] font-semibold text-slate-500 shrink-0 pt-0.5">{{ cat.count }}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 truncate leading-tight mt-0.5">{{ cat.ventures }}</p>
+                  </div>
+                </button>
+              }
+            </div>
+
+            <div class="pt-2 border-t border-pink-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500 font-medium">Select a sector to preview below</span>
+              <a routerLink="/companies"
+                 class="text-pink-600 hover:text-pink-700 font-semibold flex items-center gap-1">
+                <span>Full Directory</span>
+                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+              </a>
+            </div>
           </div>
-          <div class="flex items-baseline gap-2">
-            <span class="font-display-hero text-4xl text-spectrum-gradient font-bold">100%</span>
-            <span class="font-label-md text-slate-500 font-medium">Conviction Capital</span>
-          </div>
-          <div class="w-full bg-pink-100 rounded-full h-2.5 overflow-hidden p-0.5">
-            <div class="bg-high-tech-rainbow h-full w-full rounded-full"></div>
-          </div>
-          <p class="font-body-sm text-slate-600 leading-relaxed">
-            Across AI, robotics, cyber-physical transport, and biomolecular compute: high-velocity execution and unrelenting conviction in human potential.
-          </p>
-          <div class="pt-2 border-t border-pink-200/50 flex items-center justify-between text-xs text-slate-500 font-medium">
-            <span>Holding Status: Operational</span>
-            <span class="text-slate-700 font-semibold flex items-center gap-1">
-              <span class="material-symbols-outlined text-[14px] text-pink-500">insights</span>
-              <span>Active Pipeline</span>
-            </span>
-          </div>
-        </div>
+        </aside>
       </div>
 
       <!-- Core Flywheel Banner: YLabZ & G.N.Seven -->
@@ -184,7 +208,7 @@
             </span>
             <span class="text-xs text-slate-600 font-medium flex items-center gap-1">
               <span class="material-symbols-outlined text-[14px] text-pink-500">grid_view</span>
-              <span>All 14 ZoeWave Ventures</span>
+              <span>All {{ companies.length }} ZoeWave Ventures</span>
             </span>
             <a routerLink="/catalog" class="text-xs text-pink-600 hover:text-pink-700 font-bold flex items-center gap-0.5 ml-2">
               <span>View Full Catalog</span>
@@ -625,7 +649,7 @@
           <h2 class="font-headline-lg text-slate-900 font-bold tracking-tight">Companies Ecosystem</h2>
         </div>
         <a routerLink="/companies" class="font-label-md text-slate-700 hover:text-slate-900 flex items-center gap-1 font-semibold">
-          <span>View all 12 ventures</span>
+          <span>View all {{ companies.length }} ventures</span>
           <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
         </a>
       </div>

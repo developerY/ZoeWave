@@ -17,7 +17,7 @@
         <span class="text-xs font-bold text-slate-800">Catalog</span>
         <span class="ml-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-800 text-xs font-semibold uppercase tracking-wider border border-pink-200 shadow-xs">
           <span class="material-symbols-outlined text-[15px] text-pink-500">grid_view</span>
-          <span>14 Companies • 5 Operational Tiers</span>
+          <span>{{ allCompanies.length }} Companies • 5 Operational Tiers</span>
         </span>
       </div>
 
@@ -27,7 +27,7 @@
             ZoeWave Enterprise Catalog
           </h1>
           <p class="font-body-md text-sm sm:text-base text-slate-600 leading-relaxed">
-            The comprehensive catalog of all 14 proprietary ventures across physical computing, clinical micro-dosing pharmacology, spatial realityKit architectures, and autonomous robotics swarms.
+            The comprehensive catalog of all {{ allCompanies.length }} proprietary ventures across physical computing, clinical micro-dosing pharmacology, spatial realityKit architectures, and autonomous robotics swarms.
           </p>
         </div>
 
@@ -496,7 +496,7 @@
           <div class="flex items-center gap-2 mb-2">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-800 text-xs font-semibold uppercase tracking-wider border border-pink-200 shadow-xs">
               <span class="material-symbols-outlined text-[15px] text-purple-500">category</span>
-              <span>All 14 Companies by Category</span>
+              <span>All {{ allCompanies.length }} Companies by Category</span>
             </span>
           </div>
           <h2 class="font-headline-md text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -530,7 +530,7 @@
               <!-- Large bold primary action link (Apple style) -->
               <a routerLink="/companies" 
                  class="font-headline-sm text-2xl font-bold tracking-tight text-slate-900 hover:text-pink-600 transition-colors flex items-center justify-between group">
-                <span>Explore All 14 Companies</span>
+                <span>Explore All {{ allCompanies.length }} Companies</span>
                 <span class="material-symbols-outlined text-[20px] text-pink-500 transition-transform group-hover:translate-x-1">arrow_forward</span>
               </a>
 

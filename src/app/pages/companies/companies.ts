@@ -1,8 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ModalService } from '../../services/modal.service';
-import { COMPANIES_DATA } from '../../data/zoewave.data';
-import { CompanyItem, filterCompanies } from '../../data/zoewave-logic';
+import { COMPANIES_DATA, COMPANY_CATEGORIES_DATA } from '../../data/zoewave.data';
+import { CompanyCategorySummary, CompanyItem, filterCompanies } from '../../data/zoewave-logic';
+
+export interface CompanySectorSection extends CompanyCategorySummary {
+  companies: CompanyItem[];
+}
 
 @Component({
   selector: 'app-companies',
@@ -15,6 +19,11 @@ export class Companies {
   private route = inject(ActivatedRoute);
 
   allCompanies = COMPANIES_DATA;
+
+  readonly categorySectors: CompanySectorSection[] = COMPANY_CATEGORIES_DATA.map(cat => ({
+    ...cat,
+    companies: COMPANIES_DATA.filter(c => c.category === cat.id)
+  }));
 
   selectedTier = signal<string>('all');
   searchQuery = signal<string>('');

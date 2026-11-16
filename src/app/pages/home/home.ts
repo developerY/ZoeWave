@@ -1,10 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnDestroy, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ModalService } from '../../services/modal.service';
-import { COMPANIES_DATA, PROJECTS_DATA, BELIEFS_DATA } from '../../data/zoewave.data';
-import { CompanyItem } from '../../data/zoewave-logic';
+import { COMPANIES_DATA, COMPANY_CATEGORIES_DATA, PROJECTS_DATA, BELIEFS_DATA } from '../../data/zoewave.data';
+import { CompanyCategorySummary, CompanyItem } from '../../data/zoewave-logic';
 
 export type CarouselCategory = 'all' | 'core' | 'production' | 'development' | 'frontier' | 'concepts';
+
+export interface CompanyCategoryInfo extends CompanyCategorySummary {
+  count: number;
+}
 
 @Component({
   selector: 'app-home',
@@ -21,6 +25,11 @@ export class Home implements OnDestroy {
   companies = COMPANIES_DATA;
   featuredProjects = PROJECTS_DATA.slice(0, 4);
   beliefs = BELIEFS_DATA;
+
+  readonly companyCategories: CompanyCategoryInfo[] = COMPANY_CATEGORIES_DATA.map(cat => ({
+    ...cat,
+    count: COMPANIES_DATA.filter(c => c.category === cat.id).length
+  }));
 
   // Existing horizon filter (for the lower grid)
   activeFilter = signal<'all' | 'health' | 'robotics' | 'ai'>('all');
@@ -156,6 +165,20 @@ export class Home implements OnDestroy {
 
   inspectCompany(company: CompanyItem): void {
     this.modalService.openCompanyModal(company);
+  }
+
+  jumpToCategoryCompany(companyId: string): void {
+    this.stopAutoplay();
+    this.carouselCategory.set('all');
+    this.searchQuery.set('');
+    this.isCardFlipped.set(false);
+    const idx = this.companies.findIndex(c => c.id === companyId);
+    if (idx !== -1) {
+      this.activeCarouselIndex.set(idx);
+    }
+    if (typeof document !== 'undefined') {
+      document.getElementById('companies-carousel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   ngOnDestroy(): void {

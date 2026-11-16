@@ -7,11 +7,21 @@ export interface CompanyItem {
   tagline: string;
   description: string;
   domain: string;
-  category: 'rnd' | 'health' | 'ad' | 'spatial' | 'mobility' | 'robotics' | 'fintech' | 'fashion' | 'ai';
+  category: 'rnd' | 'health' | 'ad' | 'spatial' | 'mobility' | 'robotics' | 'fintech' | 'fashion' | 'ai' | 'sport';
   metrics?: { label: string; value: string }[];
   highlight?: string;
   imageUrl?: string;
   icon: string;
+}
+
+export interface CompanyCategorySummary {
+  id: CompanyItem['category'];
+  label: string;
+  ventures: string;
+  expandedCopy: string;
+  icon: string;
+  accentClass: string;
+  leadCompanyId: string;
 }
 
 export interface ProjectItem {

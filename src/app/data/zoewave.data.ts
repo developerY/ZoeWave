@@ -1,4 +1,4 @@
-import { CompanyItem, ProjectItem, BeliefItem } from './zoewave-logic';
+import { CompanyItem, CompanyCategorySummary, ProjectItem, BeliefItem } from './zoewave-logic';
 
 export const COMPANIES_DATA: CompanyItem[] = [
   // Tier 1: Core R&D Engine
@@ -136,6 +136,23 @@ export const COMPANIES_DATA: CompanyItem[] = [
     ]
   },
   {
+    id: 'zoenude',
+    name: 'ZoeNude',
+    url: 'http://www.zoenude.com',
+    tier: 'development',
+    tierLabel: 'TIER 03 • Development',
+    tagline: 'AI Skin-Tone Couture & Clean Bio-Cosmetics',
+    description: 'Pioneers inclusive fashion essentials, second-skin luxury apparel, and clean personalized cosmetics powered by computer-vision skin-tone calibration and bio-compatible formulations.',
+    domain: 'Fashion • Clean Cosmetics • Chroma AI',
+    category: 'fashion',
+    icon: 'face_retouching_natural',
+    highlight: 'True-Tone Adaptive Beauty & Second-Skin Apparel',
+    metrics: [
+      { label: 'Color Engine', value: 'SpectraMatch' },
+      { label: 'Focus', value: 'Cosmetics & Wear' }
+    ]
+  },
+  {
     id: 'ashbike',
     name: 'AshBike',
     url: 'http://www.ashbike.com',
@@ -208,6 +225,23 @@ export const COMPANIES_DATA: CompanyItem[] = [
       { label: 'Collection', value: 'LunaSea' }
     ]
   },
+  {
+    id: 'seacatz',
+    name: 'SeaCatz',
+    url: 'http://www.seacatz.com',
+    tier: 'frontier',
+    tierLabel: 'TIER 04 • Frontier',
+    tagline: 'Electric Hydro-Mobility & Autonomous Watercraft',
+    description: 'Advances zero-emission marine transportation with intelligent electric catamarans, hydrofoil efficiency optimization, and autonomous coastal navigation telemetry.',
+    domain: 'Maritime Transportation • Hydro-EV • IoT',
+    category: 'mobility',
+    icon: 'directions_boat',
+    highlight: 'Autonomous Electric Catamaran Platform',
+    metrics: [
+      { label: 'Propulsion', value: 'Dual Hydro-EV' },
+      { label: 'Navigation', value: 'Autonomous AI' }
+    ]
+  },
 
   // Tier 5: Concepts & Stealth
   {
@@ -232,13 +266,17 @@ export const COMPANIES_DATA: CompanyItem[] = [
     name: 'SwiftMonster',
     url: 'http://swiftmonster.com',
     tier: 'concepts',
-    tierLabel: 'TIER 05 • Concepts',
-    tagline: 'DeSign Concepts',
-    description: 'Experimental laboratory probing extreme ergonomics, speculative industrial design, and futuristic human-hardware interfaces.',
-    domain: 'Industrial Design • Conceptual Hardware',
-    category: 'rnd',
-    icon: 'architecture',
-    highlight: 'Radical Form Factor Exploration'
+    tierLabel: 'TIER 05 • Sport & Fitness',
+    tagline: 'Athletic Performance & Biomechanical Sport Design',
+    description: 'Experimental sports and fitness engineering studio developing high-velocity training hardware, kinetic recovery systems, and ergonomic athletic equipment tuned via biomechanical telemetry.',
+    domain: 'Sport & Fitness • Biomechanics • Performance Gear',
+    category: 'sport',
+    icon: 'fitness_center',
+    highlight: 'Kinetic Athletics & Performance Engineering',
+    metrics: [
+      { label: 'Focus', value: 'Bio-Motion' },
+      { label: 'Sector', value: 'Sport / Fitness' }
+    ]
   },
   {
     id: 'stealth',
@@ -252,6 +290,99 @@ export const COMPANIES_DATA: CompanyItem[] = [
     category: 'rnd',
     icon: 'lock',
     highlight: 'Proprietary Quantum R&D'
+  }
+];
+
+export const COMPANY_CATEGORIES_DATA: CompanyCategorySummary[] = [
+  {
+    id: 'fashion',
+    label: 'Fashion & Cosmetics',
+    ventures: 'ZoeWear • KoColor • ZoeNude',
+    expandedCopy: 'Merges haute couture, inclusive second-skin textiles, and clean bio-cosmetics with procedural color intelligence and invisible embedded biosensors—delivering responsive apparel and precision beauty.',
+    icon: 'checkroom',
+    accentClass: 'bg-pink-100/80 text-pink-600 border-pink-200/80',
+    leadCompanyId: 'zoewear'
+  },
+  {
+    id: 'mobility',
+    label: 'Transportation',
+    ventures: 'AshBike • SeaCatz',
+    expandedCopy: 'Reimagines personal land and marine mobility through motorcycle-grade electric bikes and autonomous hydro-electric catamarans equipped with biometric route optimization and clean carbon telemetry.',
+    icon: 'two_wheeler',
+    accentClass: 'bg-sky-100/80 text-sky-600 border-sky-200/80',
+    leadCompanyId: 'ashbike'
+  },
+  {
+    id: 'sport',
+    label: 'Sport & Fitness',
+    ventures: 'SwiftMonster',
+    expandedCopy: 'Advances human athletic output, muscular recovery, and kinetic ergonomics through experimental performance hardware, force-feedback wearables, and biomechanical training platforms.',
+    icon: 'fitness_center',
+    accentClass: 'bg-orange-100/80 text-orange-600 border-orange-200/80',
+    leadCompanyId: 'swiftmonster'
+  },
+  {
+    id: 'fintech',
+    label: 'Banking, Money & Blockchain',
+    ventures: 'AshWave',
+    expandedCopy: 'Architects high-throughput autonomous treasury infrastructure, instant settlement engines, and AI-audited Solana and Hashgraph smart-contract systems for programmable capital.',
+    icon: 'account_balance',
+    accentClass: 'bg-emerald-100/80 text-emerald-600 border-emerald-200/80',
+    leadCompanyId: 'ashwave'
+  },
+  {
+    id: 'health',
+    label: 'Health & Pharma',
+    ventures: 'Hummingbird Fuel Rx • RxDigita',
+    expandedCopy: 'Applies on-device CoreML and clinical ADME-Tox pharmacokinetics to personalize medication micro-dosing schedules, safeguard patient adherence, and calibrate metabolic responses in real time.',
+    icon: 'medication',
+    accentClass: 'bg-rose-100/80 text-rose-600 border-rose-200/80',
+    leadCompanyId: 'hummingbird-fuel'
+  },
+  {
+    id: 'robotics',
+    label: 'Robotics & Edge',
+    ventures: 'ZoeRobo',
+    expandedCopy: 'Engineers empathetic physical companions and indoor autonomous sentries powered by deterministic Rust Robotics.rs pipelines for sub-two-millisecond edge perception and safety.',
+    icon: 'smart_toy',
+    accentClass: 'bg-purple-100/80 text-purple-600 border-purple-200/80',
+    leadCompanyId: 'zoerobo'
+  },
+  {
+    id: 'ai',
+    label: 'AI & Agentic LLM',
+    ventures: 'Seven Agentic LLM',
+    expandedCopy: 'Orchestrates multi-agent swarm intelligences modeled around cooperative cognitive archetypes to solve complex scientific, analytical, and operational workflows autonomously.',
+    icon: 'psychology',
+    accentClass: 'bg-indigo-100/80 text-indigo-600 border-indigo-200/80',
+    leadCompanyId: 'babymonster'
+  },
+  {
+    id: 'spatial',
+    label: 'Spatial AR / VR',
+    ventures: 'ZoeWare',
+    expandedCopy: 'Builds immersive visionOS and Android XR environments synchronized with live biometric sensors to transform spatial health, interactive education, and guided mindfulness.',
+    icon: 'view_in_ar',
+    accentClass: 'bg-cyan-100/80 text-cyan-600 border-cyan-200/80',
+    leadCompanyId: 'zoeware'
+  },
+  {
+    id: 'ad',
+    label: 'Advertising & Media',
+    ventures: 'Swift AI Ad Agency',
+    expandedCopy: 'Compresses creative campaign production from months into single prompts using multi-modal generative AI pipelines for instant, privacy-conscious brand storytelling.',
+    icon: 'campaign',
+    accentClass: 'bg-amber-100/80 text-amber-600 border-amber-200/80',
+    leadCompanyId: 'swift-ai-ad'
+  },
+  {
+    id: 'rnd',
+    label: 'R&D, Design & Deep Hardware',
+    ventures: 'YLabZ • G.N.Seven • Stealth Hardware Matrix',
+    expandedCopy: 'Anchors the dual-flywheel core of ZoeWave—combining foundational biosensor physics, 99.8%-precision ML data engineering, ethnographic design translation, and quantum-secure silicon.',
+    icon: 'science',
+    accentClass: 'bg-violet-100/80 text-violet-600 border-violet-200/80',
+    leadCompanyId: 'ylabz'
   }
 ];
 
@@ -693,7 +824,7 @@ export const NOUSHIN_LEADERSHIP_DATA = {
     },
     {
       title: 'Ecosystem Alignment',
-      description: 'Orchestrating cross-functional synergy among the 14 ZoeWave ventures, aligning R&D roadmaps with market viability and user empathy.',
+      description: 'Orchestrating cross-functional synergy among the 16 ZoeWave ventures, aligning R&D roadmaps with market viability and user empathy.',
       icon: 'hub'
     }
   ],
@@ -709,7 +840,7 @@ export const AI_LEADERSHIP_DATA = {
   title: 'Autonomous Systems • Hardware • Formulations • Copy & Legal',
   role: 'Engineering & Copy',
   avatarUrl: '/assets/images/ai-avatar.jpg',
-  bio: 'The foundational generative and analytical intelligence powering the ZoeWave ecosystem. Collaborating directly with human leadership, AI executes all software engineering, hardware prototyping specifications, and biochemical formulations alongside complete promotion, technical documentation, and legal copy across all 14 portfolio ventures.',
+  bio: 'The foundational generative and analytical intelligence powering the ZoeWave ecosystem. Collaborating directly with human leadership, AI executes all software engineering, hardware prototyping specifications, and biochemical formulations alongside complete promotion, technical documentation, and legal copy across all 16 portfolio ventures.',
   distinctions: [
     { title: 'Software', subtitle: 'Full-Stack & ML Systems', icon: 'code' },
     { title: 'Hardware', subtitle: 'Robotics & Biosensors', icon: 'memory' },

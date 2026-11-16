@@ -74,7 +74,7 @@ export class Catalog implements OnDestroy {
       tier: 'development',
       number: '03',
       title: 'DEVELOPMENT',
-      badge: '3 Ventures',
+      badge: `${this.allCompanies.filter(c => c.tier === 'development').length} Ventures`,
       subtitle: 'Clinical AI & Smart IoT Mobility',
       icon: 'biotech',
       companies: this.allCompanies.filter(c => c.tier === 'development')
@@ -84,7 +84,7 @@ export class Catalog implements OnDestroy {
       tier: 'frontier',
       number: '04',
       title: 'FRONTIER',
-      badge: '3 Ventures',
+      badge: `${this.allCompanies.filter(c => c.tier === 'frontier').length} Ventures`,
       subtitle: 'Assistive Robotics & Chromatic AI',
       icon: 'smart_toy',
       companies: this.allCompanies.filter(c => c.tier === 'frontier')
@@ -94,8 +94,8 @@ export class Catalog implements OnDestroy {
       tier: 'concepts',
       number: '05',
       title: 'CONCEPTS',
-      badge: '3 Ventures',
-      subtitle: 'Swarm Intelligence & Stealth Hardware',
+      badge: `${this.allCompanies.filter(c => c.tier === 'concepts').length} Ventures`,
+      subtitle: 'Sport Tech, Swarm AI & Stealth Hardware',
       icon: 'psychology',
       companies: this.allCompanies.filter(c => c.tier === 'concepts')
     }
