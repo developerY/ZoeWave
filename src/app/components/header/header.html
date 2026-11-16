@@ -5,7 +5,7 @@
   <div class="h-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
     <!-- Brand Logo -->
     <div class="flex items-center gap-4">
-      <a routerLink="/home" (click)="closeCatalogMenu(); closeMobileMenu()" class="flex items-center gap-3 group" aria-label="ZoeWave Enterprises Home">
+      <a routerLink="/home" (click)="closeAllMenus(); closeMobileMenu()" class="flex items-center gap-3 group" aria-label="ZoeWave Enterprises Home">
         <div class="h-10 px-2.5 rounded-xl bg-white flex items-center justify-center border border-pink-200 shadow-[0_2px_12px_rgba(236,72,153,0.12)] transition-transform group-hover:scale-105 overflow-hidden">
           <img src="/assets/images/zoewave-logo.png" alt="ZoeWave Logo" class="h-7 w-auto object-contain" referrerpolicy="no-referrer" />
         </div>
@@ -22,7 +22,7 @@
     <!-- Desktop Navigation -->
     <nav class="hidden lg:flex items-center gap-1.5" aria-label="Main Navigation">
       <a routerLink="/home" 
-         (click)="closeCatalogMenu()"
+         (click)="closeAllMenus()"
          routerLinkActive="text-slate-900 font-semibold bg-white/90 shadow-xs border border-pink-200/60" 
          [routerLinkActiveOptions]="{exact: true}"
          class="px-4 py-2 font-label-md text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-colors rounded-xl font-medium">
@@ -53,23 +53,38 @@
         </button>
       </div>
 
-      <!-- Restored Original Companies Tab -->
-      <a routerLink="/companies" 
-         (click)="closeCatalogMenu()"
-         routerLinkActive="text-slate-900 font-semibold bg-white/90 shadow-xs border border-pink-200/60" 
-         class="px-4 py-2 font-label-md text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-colors rounded-xl font-medium">
-        Companies
-      </a>
+      <!-- Companies Dropdown Tab (Arranged by Function — Matching Catalog) -->
+      <div class="relative">
+        <button type="button" 
+                (click)="toggleCompaniesMenu($event)"
+                [class.text-slate-900]="isCompaniesMenuOpen()"
+                [class.font-semibold]="isCompaniesMenuOpen()"
+                [class.bg-white]="isCompaniesMenuOpen()"
+                [class.shadow-xs]="isCompaniesMenuOpen()"
+                [class.border-pink-200]="isCompaniesMenuOpen()"
+                class="px-4 py-2 font-label-md text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all rounded-xl font-medium inline-flex items-center gap-1.5 border border-transparent cursor-pointer group"
+                aria-haspopup="true"
+                [attr.aria-expanded]="isCompaniesMenuOpen()">
+          <span>Companies</span>
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 text-white leading-none">
+            {{ functionalCategories.length }}
+          </span>
+          <span class="material-symbols-outlined text-[16px] transition-transform duration-200 text-slate-400 group-hover:text-slate-700"
+                [class.rotate-180]="isCompaniesMenuOpen()">
+            expand_more
+          </span>
+        </button>
+      </div>
 
       <a routerLink="/projects" 
-         (click)="closeCatalogMenu()"
+         (click)="closeAllMenus()"
          routerLinkActive="text-slate-900 font-semibold bg-white/90 shadow-xs border border-pink-200/60" 
          class="px-4 py-2 font-label-md text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-colors rounded-xl font-medium">
         Projects
       </a>
       <!-- Believe Tab -->
       <a routerLink="/believe" 
-         (click)="closeCatalogMenu(); closePeopleMenu()"
+         (click)="closeAllMenus()"
          routerLinkActive="text-slate-900 font-semibold bg-white/90 shadow-xs border border-pink-200/60" 
          class="px-4 py-2 font-label-md text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-colors rounded-xl font-medium">
         Believe
@@ -369,6 +384,169 @@
     </div>
   }
 
+  <!-- ============================================================ -->
+  <!-- COMPANIES BY FUNCTION MEGA-MENU DROPDOWN (Matches Catalog)   -->
+  <!-- Organized by Functional Industry Categories                  -->
+  <!-- ============================================================ -->
+  @if (isCompaniesMenuOpen()) {
+    <!-- Soft backdrop -->
+    <div class="fixed inset-0 top-20 bg-slate-900/10 backdrop-blur-[2px] z-40 transition-opacity" 
+         (click)="closeCompaniesMenu()" 
+         aria-hidden="true"></div>
+
+    <div class="absolute top-full left-0 right-0 z-50 bg-[#fffafd]/98 backdrop-blur-2xl border-b border-pink-200/80 shadow-[0_30px_60px_-15px_rgba(236,72,153,0.12),0_20px_35px_-5px_rgba(15,23,42,0.08)] overflow-hidden animate-fadeIn max-h-[calc(100vh-5.5rem)] overflow-y-auto"
+         role="region"
+         aria-label="ZoeWave Companies by Function Mega Menu">
+      <!-- Signature soft rainbow top border -->
+      <div class="h-0.5 w-full bg-pastel-rainbow opacity-80"></div>
+
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+
+          <!-- LEFT SECTION (Display Navigation matching Catalog) -->
+          <div class="lg:col-span-3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-pink-200/60 pb-6 lg:pb-0 lg:pr-8">
+            <div class="flex flex-col gap-4">
+              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                Companies By Function
+              </span>
+
+              <div class="flex flex-col gap-2">
+                <!-- Primary action link -->
+                <button type="button" 
+                        (click)="navigateToAllCompanies(undefined, $event)"
+                        class="text-left font-headline-sm text-2xl font-bold tracking-tight text-slate-900 hover:text-pink-600 transition-colors flex items-center justify-between group cursor-pointer">
+                  <span>All {{ allCompanies.length }} Companies</span>
+                  <span class="material-symbols-outlined text-[20px] text-pink-500 transition-transform group-hover:translate-x-1">arrow_forward</span>
+                </button>
+
+                <!-- Sub-feature links -->
+                <button type="button"
+                        (click)="navigateToAllCompanies('company-categories', $event)"
+                        class="text-left text-sm font-semibold text-slate-700 hover:text-pink-600 transition-colors flex items-center gap-2 pt-2 cursor-pointer group">
+                  <span class="material-symbols-outlined text-[18px] text-pink-500">category</span>
+                  <span>Expanded Sector Guide</span>
+                  <span class="material-symbols-outlined text-[14px] text-slate-400 group-hover:text-pink-500 transition-colors">chevron_right</span>
+                </button>
+
+                <button type="button"
+                        (click)="navigateToAllCompanies('tier-core', $event)"
+                        class="text-left text-sm font-semibold text-slate-700 hover:text-pink-600 transition-colors flex items-center gap-2 cursor-pointer group">
+                  <span class="material-symbols-outlined text-[18px] text-purple-500">science</span>
+                  <span>Core R&amp;D Dual Flywheel</span>
+                  <span class="material-symbols-outlined text-[14px] text-slate-400 group-hover:text-pink-500 transition-colors">chevron_right</span>
+                </button>
+
+                <a routerLink="/catalog" 
+                   (click)="closeAllMenus()"
+                   class="text-sm font-semibold text-slate-700 hover:text-pink-600 transition-colors flex items-center gap-2 cursor-pointer group">
+                  <span class="material-symbols-outlined text-[18px] text-emerald-500">view_carousel</span>
+                  <span>Browse By Operational Tier</span>
+                  <span class="material-symbols-outlined text-[14px] text-slate-400 group-hover:text-pink-500 transition-colors">chevron_right</span>
+                </a>
+
+                <a routerLink="/projects" 
+                   (click)="closeAllMenus()"
+                   class="text-sm font-semibold text-slate-700 hover:text-pink-600 transition-colors flex items-center gap-2 cursor-pointer group">
+                  <span class="material-symbols-outlined text-[18px] text-sky-500">hub</span>
+                  <span>Projects &amp; Hardware</span>
+                  <span class="material-symbols-outlined text-[14px] text-slate-400 group-hover:text-pink-500 transition-colors">chevron_right</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Functional summary card -->
+            <div class="mt-6 p-4 rounded-2xl bg-white border border-pink-200/80 shadow-xs flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
+                <span class="text-xs font-bold text-slate-800">{{ functionalCategories.length }} Industry Functions</span>
+              </div>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Organized by real-world domain across Fashion, Transportation, Sport, FinTech, Health, Robotics, AI, Spatial XR, AdTech, and Deep R&amp;D.
+              </p>
+              <button type="button" 
+                      (click)="navigateToAllCompanies(undefined, $event)"
+                      class="text-xs font-bold text-pink-600 hover:text-pink-700 transition-colors flex items-center gap-1 self-start pt-1 cursor-pointer">
+                <span>Open Companies Directory</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT SECTION (10 Functional Categories Multi-Column Matrix) -->
+          <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-5">
+            @for (fn of functionalCategories; track fn.id) {
+              <div class="flex flex-col gap-2">
+                <!-- Category Header -->
+                <div class="pb-2 border-b border-slate-200 flex items-start justify-between gap-1.5">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="material-symbols-outlined text-[15px] text-pink-500 shrink-0">{{ fn.icon }}</span>
+                    <span class="text-[11px] font-black tracking-wider text-slate-900 uppercase leading-tight">
+                      {{ fn.label }}
+                    </span>
+                  </div>
+                  <span class="text-[10px] font-bold text-slate-400 px-1.5 py-0.5 rounded bg-slate-100 shrink-0">
+                    {{ fn.number }}
+                  </span>
+                </div>
+
+                <!-- Quick "View Sector" link -->
+                <button type="button" 
+                        (click)="navigateToCompanySector(fn.id, $event)"
+                        class="text-[11px] font-bold text-pink-600 hover:text-pink-700 transition-colors flex items-center gap-0.5 text-left py-0.5 cursor-pointer group">
+                  <span>Sector Info ({{ fn.companies.length }})</span>
+                  <span class="material-symbols-outlined text-[13px] group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+                </button>
+
+                <!-- List of Companies in this Function -->
+                <div class="flex flex-col gap-1 pt-0.5">
+                  @for (company of fn.companies; track company.id) {
+                    <button type="button"
+                            class="group relative flex flex-col text-left w-full p-1.5 -mx-1.5 rounded-lg hover:bg-pink-50/70 transition-all cursor-pointer"
+                            (click)="inspectCompany(company, $event)">
+                      <div class="flex items-center justify-between gap-1 w-full">
+                        <span class="text-xs font-semibold text-slate-800 group-hover:text-pink-600 transition-colors leading-tight">
+                          {{ company.name }}
+                        </span>
+                        <span class="material-symbols-outlined text-[13px] text-slate-300 group-hover:text-pink-500 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                          info
+                        </span>
+                      </div>
+                      <span class="text-[11px] text-slate-500 group-hover:text-slate-700 transition-colors leading-tight truncate">
+                        {{ company.tagline }}
+                      </span>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+        </div>
+
+        <!-- Mega-Menu Bottom Utility Strip -->
+        <div class="mt-8 pt-6 border-t border-pink-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-pink-500">category</span>
+            <span>{{ allCompanies.length }} ZoeWave ventures organized across {{ functionalCategories.length }} specialized industry functions.</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button"
+                    (click)="navigateToAllCompanies('company-categories', $event)"
+                    class="px-4 py-1.5 rounded-lg bg-white border border-pink-200 text-slate-800 hover:text-pink-600 hover:border-pink-300 font-semibold transition-colors cursor-pointer">
+              Expanded Sector Info
+            </button>
+            <button type="button"
+                    (click)="openContact()"
+                    class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-xs transition-all cursor-pointer">
+              Initiate Joint Venture
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  }
+
 
 
   <!-- Mobile Drawer Menu -->
@@ -435,14 +613,58 @@
         }
       </div>
 
-      <!-- Restored Companies Clean Link in Mobile Menu -->
-      <a routerLink="/companies" 
-         (click)="closeMobileMenu()"
-         routerLinkActive="text-pink-600 font-bold bg-pink-50/80" 
-         class="px-4 py-3 rounded-xl font-label-md text-slate-800 hover:bg-pink-50 transition-colors flex items-center justify-between">
-        <span>Companies</span>
-        <span class="material-symbols-outlined text-sm text-slate-400">arrow_forward</span>
-      </a>
+      <!-- Mobile Companies Accordion (Arranged by Function) -->
+      <div class="rounded-xl border border-pink-200/80 overflow-hidden bg-white/80">
+        <button type="button" 
+                class="w-full flex items-center justify-between px-4 py-3 bg-white cursor-pointer text-left"
+                (click)="toggleMobileCompanies()">
+          <span class="font-label-md font-bold text-slate-900 flex items-center gap-2">
+            <span>Companies</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 font-semibold">{{ functionalCategories.length }} Functions</span>
+          </span>
+          <span class="material-symbols-outlined text-slate-500 transition-transform duration-200"
+                [class.rotate-180]="mobileCompaniesOpen()">
+            expand_more
+          </span>
+        </button>
+
+        @if (mobileCompaniesOpen()) {
+          <div class="px-4 py-3 flex flex-col gap-4 bg-slate-50/50 border-t border-pink-200/50">
+            <button type="button"
+                    (click)="navigateToAllCompanies()"
+                    class="w-full py-2.5 px-3 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs">
+              <span>View All {{ allCompanies.length }} Companies</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
+
+            @for (fn of functionalCategories; track fn.id) {
+              <div class="flex flex-col gap-1.5 pt-1 border-t border-pink-200/40 first:border-t-0 first:pt-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-black text-slate-900 uppercase tracking-wider flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px] text-pink-500">{{ fn.icon }}</span>
+                    <span>{{ fn.label }}</span>
+                  </span>
+                  <button type="button" 
+                          (click)="navigateToCompanySector(fn.id)"
+                          class="text-[10px] font-bold text-pink-600 hover:text-pink-700 shrink-0">
+                    Sector Info ({{ fn.companies.length }})
+                  </button>
+                </div>
+                <div class="flex flex-col gap-1 pl-1">
+                  @for (company of fn.companies; track company.id) {
+                    <button type="button" 
+                            (click)="inspectCompany(company)"
+                            class="text-left py-1 text-xs text-slate-700 hover:text-pink-600 flex items-center justify-between gap-2">
+                      <span class="font-medium">{{ company.name }}</span>
+                      <span class="text-[10px] text-slate-400 truncate">{{ company.domain }}</span>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
 
       <a routerLink="/projects" 
          (click)="closeMobileMenu()"

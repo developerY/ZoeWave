@@ -171,6 +171,23 @@ export const COMPANIES_DATA: CompanyItem[] = [
       { label: 'Incentives', value: 'Carbon NFTs' }
     ]
   },
+  {
+    id: 'zoebike',
+    name: 'ZoeBike',
+    url: 'http://www.zoebike.com',
+    tier: 'development',
+    tierLabel: 'TIER 03 • Development',
+    tagline: 'Health-First Smart Urban Cycling',
+    description: 'Lightweight biometric e-bike platform engineered for active cardiovascular commuting, integrating real-time heart-rate assist, clean-air route intelligence, and carbon-offset commuter telemetry.',
+    domain: 'Clean Mobility • Biometric Cycling • Smart IoT',
+    category: 'mobility',
+    icon: 'pedal_bike',
+    highlight: 'Biometric Commuter E-Mobility',
+    metrics: [
+      { label: 'Telemetry', value: 'HR / Cadence' },
+      { label: 'Focus', value: 'Wellness Transit' }
+    ]
+  },
 
   // Tier 4: Experimentation & Frontier
   {
@@ -306,8 +323,8 @@ export const COMPANY_CATEGORIES_DATA: CompanyCategorySummary[] = [
   {
     id: 'mobility',
     label: 'Transportation',
-    ventures: 'AshBike • SeaCatz',
-    expandedCopy: 'Reimagines personal land and marine mobility through motorcycle-grade electric bikes and autonomous hydro-electric catamarans equipped with biometric route optimization and clean carbon telemetry.',
+    ventures: 'AshBike • ZoeBike • SeaCatz',
+    expandedCopy: 'Reimagines personal land and marine mobility through motorcycle-grade AshBike performance e-bikes, health-first ZoeBike commuter cycles, and autonomous SeaCatz hydro-electric catamarans equipped with biometric routing and clean carbon telemetry.',
     icon: 'two_wheeler',
     accentClass: 'bg-sky-100/80 text-sky-600 border-sky-200/80',
     leadCompanyId: 'ashbike'
@@ -824,7 +841,7 @@ export const NOUSHIN_LEADERSHIP_DATA = {
     },
     {
       title: 'Ecosystem Alignment',
-      description: 'Orchestrating cross-functional synergy among the 16 ZoeWave ventures, aligning R&D roadmaps with market viability and user empathy.',
+      description: 'Orchestrating cross-functional synergy among the 17 ZoeWave ventures, aligning R&D roadmaps with market viability and user empathy.',
       icon: 'hub'
     }
   ],
@@ -840,7 +857,7 @@ export const AI_LEADERSHIP_DATA = {
   title: 'Autonomous Systems • Hardware • Formulations • Copy & Legal',
   role: 'Engineering & Copy',
   avatarUrl: '/assets/images/ai-avatar.jpg',
-  bio: 'The foundational generative and analytical intelligence powering the ZoeWave ecosystem. Collaborating directly with human leadership, AI executes all software engineering, hardware prototyping specifications, and biochemical formulations alongside complete promotion, technical documentation, and legal copy across all 16 portfolio ventures.',
+  bio: 'The foundational generative and analytical intelligence powering the ZoeWave ecosystem. Collaborating directly with human leadership, AI executes all software engineering, hardware prototyping specifications, and biochemical formulations alongside complete promotion, technical documentation, and legal copy across all 17 portfolio ventures.',
   distinctions: [
     { title: 'Software', subtitle: 'Full-Stack & ML Systems', icon: 'code' },
     { title: 'Hardware', subtitle: 'Robotics & Biosensors', icon: 'memory' },

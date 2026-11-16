@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ModalService } from '../../services/modal.service';
-import { COMPANIES_DATA } from '../../data/zoewave.data';
-import { CompanyItem } from '../../data/zoewave-logic';
+import { COMPANIES_DATA, COMPANY_CATEGORIES_DATA } from '../../data/zoewave.data';
+import { CompanyCategorySummary, CompanyItem } from '../../data/zoewave-logic';
 
 export interface CatalogCategoryGroup {
   id: string;
@@ -12,6 +12,11 @@ export interface CatalogCategoryGroup {
   badge: string;
   description: string;
   icon: string;
+  companies: CompanyItem[];
+}
+
+export interface FunctionalCategoryGroup extends CompanyCategorySummary {
+  number: string;
   companies: CompanyItem[];
 }
 
@@ -34,11 +39,21 @@ export class Header {
   isCatalogMenuOpen = signal(false);
   mobileCatalogOpen = signal(false);
 
-  // People menu state (houses Ash)
+  // Companies functional mega-menu state
+  isCompaniesMenuOpen = signal(false);
+  mobileCompaniesOpen = signal(false);
+
+  // People menu state (houses Ash, Noushin, AI)
   isPeopleMenuOpen = signal(false);
   mobilePeopleOpen = signal(false);
 
   allCompanies = COMPANIES_DATA;
+
+  functionalCategories: FunctionalCategoryGroup[] = COMPANY_CATEGORIES_DATA.map((cat, idx) => ({
+    ...cat,
+    number: String(idx + 1).padStart(2, '0'),
+    companies: this.allCompanies.filter(c => c.category === cat.id)
+  }));
 
   categories: CatalogCategoryGroup[] = [
     {
@@ -93,23 +108,52 @@ export class Header {
     }
   ];
 
+  closeAllMenus(): void {
+    this.isCatalogMenuOpen.set(false);
+    this.isCompaniesMenuOpen.set(false);
+    this.isPeopleMenuOpen.set(false);
+  }
+
   toggleCatalogMenu(event?: Event): void {
     if (event) {
       event.stopPropagation();
     }
     this.isCatalogMenuOpen.update(v => !v);
     if (this.isCatalogMenuOpen()) {
+      this.isCompaniesMenuOpen.set(false);
       this.isPeopleMenuOpen.set(false);
     }
   }
 
   openCatalogMenu(): void {
     this.isCatalogMenuOpen.set(true);
+    this.isCompaniesMenuOpen.set(false);
     this.isPeopleMenuOpen.set(false);
   }
 
   closeCatalogMenu(): void {
     this.isCatalogMenuOpen.set(false);
+  }
+
+  toggleCompaniesMenu(event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.isCompaniesMenuOpen.update(v => !v);
+    if (this.isCompaniesMenuOpen()) {
+      this.isCatalogMenuOpen.set(false);
+      this.isPeopleMenuOpen.set(false);
+    }
+  }
+
+  openCompaniesMenu(): void {
+    this.isCompaniesMenuOpen.set(true);
+    this.isCatalogMenuOpen.set(false);
+    this.isPeopleMenuOpen.set(false);
+  }
+
+  closeCompaniesMenu(): void {
+    this.isCompaniesMenuOpen.set(false);
   }
 
   togglePeopleMenu(event?: Event): void {
@@ -119,12 +163,14 @@ export class Header {
     this.isPeopleMenuOpen.update(v => !v);
     if (this.isPeopleMenuOpen()) {
       this.isCatalogMenuOpen.set(false);
+      this.isCompaniesMenuOpen.set(false);
     }
   }
 
   openPeopleMenu(): void {
     this.isPeopleMenuOpen.set(true);
     this.isCatalogMenuOpen.set(false);
+    this.isCompaniesMenuOpen.set(false);
   }
 
   closePeopleMenu(): void {
@@ -138,11 +184,16 @@ export class Header {
   closeMobileMenu(): void {
     this.mobileMenuOpen.set(false);
     this.mobileCatalogOpen.set(false);
+    this.mobileCompaniesOpen.set(false);
     this.mobilePeopleOpen.set(false);
   }
 
   toggleMobileCatalog(): void {
     this.mobileCatalogOpen.update(v => !v);
+  }
+
+  toggleMobileCompanies(): void {
+    this.mobileCompaniesOpen.update(v => !v);
   }
 
   toggleMobilePeople(): void {
@@ -151,8 +202,7 @@ export class Header {
 
   openContact(): void {
     this.closeMobileMenu();
-    this.closeCatalogMenu();
-    this.closePeopleMenu();
+    this.closeAllMenus();
     this.modalService.openContactModal();
   }
 
@@ -160,8 +210,7 @@ export class Header {
     if (event) {
       event.stopPropagation();
     }
-    this.closeCatalogMenu();
-    this.closePeopleMenu();
+    this.closeAllMenus();
     this.closeMobileMenu();
     this.modalService.openCompanyModal(company);
   }
@@ -170,8 +219,7 @@ export class Header {
     if (event) {
       event.stopPropagation();
     }
-    this.closeCatalogMenu();
-    this.closePeopleMenu();
+    this.closeAllMenus();
     this.closeMobileMenu();
     this.router.navigate(['/catalog'], { queryParams: { tier } });
   }
@@ -180,25 +228,44 @@ export class Header {
     if (event) {
       event.stopPropagation();
     }
-    this.closeCatalogMenu();
-    this.closePeopleMenu();
+    this.closeAllMenus();
     this.closeMobileMenu();
     this.router.navigate(['/catalog']);
   }
 
+  navigateToAllCompanies(fragment?: string, event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.closeAllMenus();
+    this.closeMobileMenu();
+    if (fragment) {
+      this.router.navigate(['/companies'], { fragment });
+    } else {
+      this.router.navigate(['/companies']);
+    }
+  }
+
+  navigateToCompanySector(sectorId: string, event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.closeAllMenus();
+    this.closeMobileMenu();
+    this.router.navigate(['/companies'], { fragment: `sector-${sectorId}` });
+  }
+
   onDocumentClick(event: MouseEvent): void {
-    if (this.isCatalogMenuOpen() || this.isPeopleMenuOpen()) {
+    if (this.isCatalogMenuOpen() || this.isCompaniesMenuOpen() || this.isPeopleMenuOpen()) {
       const clickedInside = this.elementRef.nativeElement.contains(event.target as Node);
       if (!clickedInside) {
-        this.closeCatalogMenu();
-        this.closePeopleMenu();
+        this.closeAllMenus();
       }
     }
   }
 
   onEscape(): void {
-    this.closeCatalogMenu();
-    this.closePeopleMenu();
+    this.closeAllMenus();
     this.closeMobileMenu();
   }
 }
