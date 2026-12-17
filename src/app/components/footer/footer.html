@@ -25,13 +25,17 @@
         <p class="font-body-md text-slate-300 max-w-md leading-relaxed text-sm">
           Overseeing the strategic development and technical architecture of breakthrough companies in artificial intelligence, robotics, biosensors, spatial computing, and clean e-mobility.
         </p>
-        <div class="flex items-center gap-3 pt-2">
+        <div class="flex flex-wrap items-center gap-3 pt-2">
           <button type="button" 
                   (click)="openContact()"
                   class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 hover:from-pink-600 hover:to-purple-600 text-white font-label-md font-semibold transition-all shadow-[0_4px_16px_rgba(236,72,153,0.3)] flex items-center gap-2 cursor-pointer text-sm">
             <span class="material-symbols-outlined text-sm">bolt</span>
             <span>Connect with Executive Office</span>
           </button>
+          <a routerLink="/bizdev" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-label-md font-semibold transition-colors border border-white/10 flex items-center gap-1.5 text-sm">
+            <span class="material-symbols-outlined text-[16px] text-sky-300">business_center</span>
+            <span>Biz Dev</span>
+          </a>
           <a routerLink="/believe" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-label-md font-semibold transition-colors border border-white/10 flex items-center gap-1.5 text-sm">
             <span class="material-symbols-outlined text-[16px] text-pink-300">auto_awesome</span>
             <span>Manifesto</span>

@@ -1,0 +1,776 @@
+<div class="flex flex-col w-full">
+  <!-- Top Institutional Strip -->
+  <div class="w-full bg-gradient-to-r from-pink-100/90 via-purple-100/80 via-sky-100/80 to-amber-100/90 py-2.5 px-4 sm:px-8 lg:px-12 border-b border-pink-200/60 overflow-hidden shadow-xs">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between font-label-sm tracking-wider uppercase">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[16px] text-pink-500">business_center</span>
+        <span class="font-semibold text-slate-800">ZoeWave Business Development • Commercial Strategy &amp; Partnership Playbooks</span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 text-xs text-slate-600 font-medium">
+        <span>{{ plans.length }} Flagship Full Business Plans</span>
+        <span>•</span>
+        <span>{{ portfolioMatrix.length }} Venture Commercial Models</span>
+        <span>•</span>
+        <span class="text-slate-700 font-medium flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px] text-pink-500">handshake</span>
+          <span>Partner-Ready Blueprints</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative w-full overflow-hidden bg-gradient-to-b from-[#fffafd] via-[#fef2f8] to-[#fbf4ff] py-14 lg:py-20 border-b border-pink-200/50">
+    <div class="absolute top-1/4 right-5 w-[520px] h-[520px] bg-gradient-to-br from-pink-300/20 via-purple-200/20 to-sky-200/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-20 -left-20 w-[400px] h-[400px] bg-gradient-to-tr from-emerald-200/25 via-amber-100/20 to-transparent rounded-full blur-2xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-pink-200 shadow-xs text-slate-800 mb-4">
+            <span class="material-symbols-outlined text-[17px] text-pink-500">trending_up</span>
+            <span class="font-label-sm uppercase tracking-wider font-semibold">Venture Commercialization &amp; Biz Dev</span>
+          </div>
+          <h1 class="font-display-hero text-3xl sm:text-5xl text-slate-900 leading-tight tracking-tight font-bold mb-4">
+            Business Development <span class="text-slate-500 font-semibold">&amp; Commercial Strategy</span>
+          </h1>
+          <p class="font-body-lg text-slate-600 max-w-2xl leading-relaxed text-base sm:text-lg">
+            Structured commercial blueprints across ZoeWave’s ventures—detailing acquisition hooks, product pillars, revenue models, 3-year illustrative scenarios, 90-day execution plans, and regulatory guardrails for partners and collaborators.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button type="button"
+                  (click)="openContact()"
+                  class="px-5 py-3 rounded-xl bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 hover:from-pink-600 hover:to-purple-600 text-white font-label-md font-semibold transition-all shadow-[0_4px_20px_rgba(236,72,153,0.3)] flex items-center gap-2 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">handshake</span>
+            <span>Partner with ZoeWave</span>
+          </button>
+          <a routerLink="/companies"
+             class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-label-md font-medium transition-colors flex items-center gap-2 shadow-xs">
+            <span>Companies Directory</span>
+            <span class="material-symbols-outlined text-[18px] text-pink-500">grid_view</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Flagship 3-Card Executive Comparison Selector -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        @for (plan of plans; track plan.id) {
+          <button type="button"
+                  (click)="selectPlan(plan.id, true)"
+                  [class.ring-2]="selectedPlanId() === plan.id"
+                  [class.ring-pink-400]="selectedPlanId() === plan.id"
+                  [class.shadow-[0_14px_36px_rgba(236,72,153,0.16)]]="selectedPlanId() === plan.id"
+                  class="text-left bg-white/95 hover:bg-white rounded-3xl overflow-hidden border border-pink-200/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group">
+            <div class="h-1.5 w-full bg-gradient-to-r" [class]="plan.accentGradient"></div>
+            <div class="p-6 flex flex-col gap-4 flex-1 justify-between">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br text-white flex items-center justify-center shadow-xs shrink-0"
+                         [class]="plan.accentGradient">
+                      <span class="material-symbols-outlined text-[22px]">{{ plan.icon }}</span>
+                    </div>
+                    <div>
+                      <h2 class="font-headline-sm text-lg font-bold text-slate-900 group-hover:text-pink-600 transition-colors leading-tight">
+                        {{ plan.name }}
+                      </h2>
+                      <span class="text-xs font-medium text-slate-500">{{ plan.archetype }}</span>
+                    </div>
+                  </div>
+                  @if (selectedPlanId() === plan.id) {
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white shrink-0">
+                      Viewing
+                    </span>
+                  }
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                  {{ plan.executiveSummary }}
+                </p>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <span class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 block">Hook</span>
+                    <span class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug mt-0.5 block">{{ plan.acquisitionHook }}</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <span class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 block">Yr 3 Scenario</span>
+                    <span class="text-sm font-extrabold text-slate-900 mt-0.5 block">{{ getYear3Revenue(plan) }}</span>
+                    <span class="text-[10px] text-slate-500 block">Illustrative gross</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-pink-100 flex items-center justify-between text-xs font-semibold">
+                <span class="text-slate-600">{{ plan.sector }}</span>
+                <span class="text-pink-600 group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
+                  <span>Inspect Biz Dev Plan</span>
+                  <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                </span>
+              </div>
+            </div>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Active Company & Section Navigation Bar -->
+  <section id="bizdev-dossier" class="scroll-mt-20 sticky top-20 z-30 w-full bg-white/95 backdrop-blur-xl border-b border-pink-200/60 shadow-xs">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <!-- Company Switcher Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist" aria-label="Select Company Business Plan">
+        @for (plan of plans; track plan.id) {
+          <button type="button"
+                  role="tab"
+                  [attr.aria-selected]="selectedPlanId() === plan.id"
+                  (click)="selectPlan(plan.id)"
+                  [class.bg-slate-900]="selectedPlanId() === plan.id"
+                  [class.text-white]="selectedPlanId() === plan.id"
+                  [class.border-slate-900]="selectedPlanId() === plan.id"
+                  [class.bg-slate-50]="selectedPlanId() !== plan.id"
+                  [class.text-slate-700]="selectedPlanId() !== plan.id"
+                  [class.border-slate-200]="selectedPlanId() !== plan.id"
+                  class="px-3.5 py-2 rounded-xl border text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer hover:border-slate-400">
+            <span class="material-symbols-outlined text-[16px]">{{ plan.icon }}</span>
+            <span>{{ plan.name }}</span>
+          </button>
+        }
+      </div>
+
+      <!-- Inner Section Filter Tabs -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Business Plan Sections">
+        @for (tab of sectionTabs; track tab.id) {
+          <button type="button"
+                  role="tab"
+                  [attr.aria-selected]="activeSection() === tab.id"
+                  (click)="setSection(tab.id)"
+                  [class.bg-pink-50]="activeSection() === tab.id"
+                  [class.text-pink-700]="activeSection() === tab.id"
+                  [class.border-pink-300]="activeSection() === tab.id"
+                  [class.bg-white]="activeSection() !== tab.id"
+                  [class.text-slate-600]="activeSection() !== tab.id"
+                  [class.border-slate-200]="activeSection() !== tab.id"
+                  class="px-3 py-1.5 rounded-xl border text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer hover:text-slate-900">
+            <span class="material-symbols-outlined text-[15px]">{{ tab.icon }}</span>
+            <span>{{ tab.label }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Company Full Biz Dev Dossier -->
+  @if (activePlan(); as plan) {
+    <section class="w-full py-12 bg-[#faf8ff]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col gap-10">
+
+        <!-- Dossier Header Banner -->
+        <div class="bg-white rounded-3xl border border-pink-200/80 shadow-sm overflow-hidden">
+          <div class="h-2 w-full bg-gradient-to-r" [class]="plan.accentGradient"></div>
+          <div class="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex flex-col gap-3 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold border" [class]="plan.accentBadgeClass">
+                  {{ plan.sector }}
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                  {{ plan.archetype }}
+                </span>
+              </div>
+              <h2 class="font-display-hero text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+                {{ plan.name }} — Business Plan &amp; Commercial Strategy
+              </h2>
+              <p class="text-sm sm:text-base font-semibold text-pink-700">
+                “{{ plan.brandPromise }}”
+              </p>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {{ plan.executiveSummary }}
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+              <a [href]="plan.sourceDocUrl"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-xs">
+                <span class="material-symbols-outlined text-[16px]">description</span>
+                <span>Read Source InitBizDev.md</span>
+                <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+              </a>
+              @if (plan.relatedCompanyId) {
+                <button type="button"
+                        (click)="inspectVentureById(plan.relatedCompanyId)"
+                        class="px-5 py-2.5 rounded-xl bg-white hover:bg-pink-50 text-slate-800 border border-pink-200 text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px] text-pink-500">visibility</span>
+                  <span>Inspect Venture Dossier</span>
+                </button>
+              }
+              <button type="button"
+                      (click)="openContact()"
+                      class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 hover:opacity-95 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs">
+                <span class="material-symbols-outlined text-[16px]">handshake</span>
+                <span>Initiate Biz Dev Inquiry</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 1: OVERVIEW, MARKET & POSITIONING -->
+        @if (showSection('overview')) {
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">flag</span>
+              </span>
+              <h3 class="font-headline-md text-xl sm:text-2xl font-bold text-slate-900">Strategy, Market Opportunity &amp; Positioning</h3>
+            </div>
+
+            <!-- Mission / Vision / Commercial Engine Trio -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-pink-600 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">track_changes</span>
+                  <span>Mission</span>
+                </span>
+                <p class="text-sm text-slate-700 leading-relaxed">{{ plan.mission }}</p>
+              </div>
+              <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-600 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">visibility</span>
+                  <span>Long-Term Vision</span>
+                </span>
+                <p class="text-sm text-slate-700 leading-relaxed">{{ plan.vision }}</p>
+              </div>
+              <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">hub</span>
+                  <span>Commercial Engine</span>
+                </span>
+                <p class="text-sm font-semibold text-slate-900 leading-relaxed">{{ plan.commercialEngine }}</p>
+                <p class="text-xs text-slate-500 mt-1">Primary Message: <span class="font-semibold text-slate-700">“{{ plan.primaryMarketingMessage }}”</span></p>
+              </div>
+            </div>
+
+            <!-- Market Opportunity & Competitive Differentiation -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-pink-200/70 shadow-xs flex flex-col gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Market Opportunity</span>
+                  <h4 class="font-headline-sm text-lg font-bold text-slate-900 mt-0.5">{{ plan.marketContext.heading }}</h4>
+                </div>
+                <ul class="flex flex-col gap-2.5">
+                  @for (point of plan.marketContext.points; track point) {
+                    <li class="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
+                      <span class="material-symbols-outlined text-[16px] text-pink-500 shrink-0 mt-0.5">check_circle</span>
+                      <span>{{ point }}</span>
+                    </li>
+                  }
+                </ul>
+                @if (plan.marketContext.footnote) {
+                  <p class="text-xs text-slate-500 italic pt-2 border-t border-slate-100">{{ plan.marketContext.footnote }}</p>
+                }
+              </div>
+
+              <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-pink-200/70 shadow-xs flex flex-col gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Competitive Moat</span>
+                  <h4 class="font-headline-sm text-lg font-bold text-slate-900 mt-0.5">Strategic Differentiation Matrix</h4>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                        <th class="py-2.5 pr-4 font-bold">Capability</th>
+                        <th class="py-2.5 font-bold">{{ plan.name }} Positioning</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                      @for (row of plan.differentiation; track row.capability) {
+                        <tr>
+                          <td class="py-3 pr-4 font-semibold text-slate-900 whitespace-nowrap">{{ row.capability }}</td>
+                          <td class="py-3 text-slate-600">{{ row.positioning }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Target Customers -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Audience Architecture</span>
+                  <h4 class="font-headline-sm text-lg font-bold text-slate-900">Target Customer Segments</h4>
+                </div>
+                <span class="text-xs font-semibold text-slate-500">{{ plan.targetCustomers.length }} Priority Segments</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                @for (cust of plan.targetCustomers; track cust.group) {
+                  <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex flex-col justify-between gap-3">
+                    <div>
+                      <h5 class="text-sm font-bold text-slate-900 mb-1">{{ cust.group }}</h5>
+                      <p class="text-xs text-slate-600 leading-relaxed">{{ cust.profile }}</p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-200/60 flex items-center gap-1.5 text-xs font-semibold text-pink-700">
+                      <span class="material-symbols-outlined text-[15px]">bolt</span>
+                      <span>Entry Hook: {{ cust.hook }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Strategic Recommendations -->
+            <div class="bg-gradient-to-r from-[#200c32] via-[#161230] to-[#0c182d] text-white rounded-3xl p-6 sm:p-8 shadow-md">
+              <div class="flex items-center gap-2 text-pink-300 text-xs font-bold uppercase tracking-widest mb-4">
+                <span class="material-symbols-outlined text-[18px]">lightbulb</span>
+                <span>Executive Biz Dev Recommendations</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
+                @for (rec of plan.strategicRecommendations; track rec.title) {
+                  <div class="p-4 rounded-2xl bg-white/10 border border-white/15 flex flex-col gap-1.5">
+                    <h5 class="text-sm font-bold text-white">{{ rec.title }}</h5>
+                    <p class="text-xs text-slate-200 leading-relaxed">{{ rec.detail }}</p>
+                  </div>
+                }
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 border-t border-white/15 pt-4 leading-relaxed">
+                <span class="font-bold text-white">Core Strategic Mandate:</span> {{ plan.finalStrategyNote }}
+              </p>
+            </div>
+          </div>
+        }
+
+        <!-- SECTION 2: PRODUCT PILLARS -->
+        @if (showSection('pillars')) {
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">layers</span>
+              </span>
+              <h3 class="font-headline-md text-xl sm:text-2xl font-bold text-slate-900">Product Strategy &amp; Core Pillars</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              @for (pillar of plan.pillars; track pillar.title) {
+                <article class="bg-white rounded-2xl p-6 border border-pink-200/70 shadow-xs flex flex-col gap-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br text-white flex items-center justify-center shrink-0 shadow-xs"
+                           [class]="plan.accentGradient">
+                        <span class="material-symbols-outlined text-[22px]">{{ pillar.icon }}</span>
+                      </div>
+                      <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 block">{{ pillar.badge }}</span>
+                        <h4 class="font-headline-sm text-lg font-bold text-slate-900">{{ pillar.title }}</h4>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-sm text-slate-600 leading-relaxed">{{ pillar.summary }}</p>
+                  <ul class="flex flex-col gap-2 pt-2 border-t border-slate-100">
+                    @for (item of pillar.highlights; track item) {
+                      <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <span class="material-symbols-outlined text-[16px] text-purple-500 shrink-0 mt-0.5">arrow_right</span>
+                        <span>{{ item }}</span>
+                      </li>
+                    }
+                  </ul>
+                </article>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- SECTION 3: REVENUE STREAMS, PRICING & 3-YEAR FINANCIAL SCENARIO -->
+        @if (showSection('financials')) {
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">payments</span>
+              </span>
+              <h3 class="font-headline-md text-xl sm:text-2xl font-bold text-slate-900">Business Model, Pricing &amp; 3-Year Illustrative Scenario</h3>
+            </div>
+
+            <!-- Revenue Streams -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              @for (stream of plan.revenueStreams; track stream.name) {
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="text-base font-bold text-slate-900">{{ stream.name }}</h4>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
+                      {{ stream.type }}
+                    </span>
+                  </div>
+                  <p class="text-sm text-slate-600 leading-relaxed">{{ stream.description }}</p>
+                  <ul class="flex flex-col gap-1.5 pt-2 border-t border-slate-100">
+                    @for (detail of stream.details; track detail) {
+                      <li class="text-xs text-slate-700 flex items-start gap-2">
+                        <span class="material-symbols-outlined text-[14px] text-emerald-600 shrink-0 mt-0.5">check</span>
+                        <span>{{ detail }}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+
+            <!-- Pricing Tiers to Test -->
+            <div class="bg-white rounded-2xl p-6 border border-pink-200/70 shadow-xs flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h4 class="font-headline-sm text-lg font-bold text-slate-900">Proposed Pricing Tiers to Validate</h4>
+                <span class="text-xs text-slate-500 font-medium">Beta Validation Targets</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                @for (tier of plan.pricingToTest; track tier.plan) {
+                  <div class="p-4 rounded-2xl bg-[#fffafd] border border-pink-200/70 flex flex-col justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">{{ tier.plan }}</span>
+                      <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ tier.price }}</div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">{{ tier.note }}</p>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- 3-Year Illustrative Financial Model Table -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Illustrative Planning Model</span>
+                  <h4 class="font-headline-sm text-lg font-bold text-slate-900">Three-Year Revenue Scenario</h4>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold">
+                  Illustrative Assumptions — Not a Forecast
+                </span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 bg-slate-50/80">
+                      <th class="py-3 px-4 font-bold rounded-tl-xl">Metric</th>
+                      <th class="py-3 px-4 font-bold text-right">Year 1</th>
+                      <th class="py-3 px-4 font-bold text-right">Year 2</th>
+                      <th class="py-3 px-4 font-bold text-right rounded-tr-xl">Year 3</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-sm">
+                    @for (row of plan.financialScenario.rows; track row.metric) {
+                      <tr [class.bg-pink-50/60]="row.isHighlight" [class.font-bold]="row.isHighlight">
+                        <td class="py-3 px-4 text-slate-900">{{ row.metric }}</td>
+                        <td class="py-3 px-4 text-right text-slate-700" [class.text-slate-950]="row.isHighlight">{{ row.year1 }}</td>
+                        <td class="py-3 px-4 text-right text-slate-700" [class.text-slate-950]="row.isHighlight">{{ row.year2 }}</td>
+                        <td class="py-3 px-4 text-right text-slate-700" [class.text-pink-700]="row.isHighlight">{{ row.year3 }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col gap-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Key Modeling Assumptions</span>
+                  <ul class="flex flex-col gap-1">
+                    @for (assumption of plan.financialScenario.assumptions; track assumption) {
+                      <li class="text-xs text-slate-600 leading-relaxed">• {{ assumption }}</li>
+                    }
+                  </ul>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col gap-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Budget &amp; Unit Economics Notes</span>
+                  <p class="text-xs text-slate-600 leading-relaxed">{{ plan.financialScenario.budgetOrUnitNotes }}</p>
+                  <p class="text-[11px] text-slate-500 italic mt-1">{{ plan.financialScenario.disclaimer }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- SECTION 4: GTM, PARTNERSHIPS, ROADMAP & 90-DAY PLAN -->
+        @if (showSection('gtm')) {
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+              </span>
+              <h3 class="font-headline-md text-xl sm:text-2xl font-bold text-slate-900">Go-To-Market, Partnerships &amp; Execution Roadmap</h3>
+            </div>
+
+            <!-- Marketing & Partnership Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600">Acquisition Campaigns</span>
+                  <h4 class="font-headline-sm text-lg font-bold text-slate-900">Marketing Messaging &amp; Channels</h4>
+                </div>
+                <div class="flex flex-col gap-3">
+                  @for (camp of plan.marketingCampaigns; track camp.name) {
+                    <div class="p-3.5 rounded-xl bg-pink-50/50 border border-pink-200/60">
+                      <span class="text-xs font-bold text-slate-900 block mb-1">{{ camp.name }}</span>
+                      <p class="text-xs text-slate-600 leading-relaxed">{{ camp.description }}</p>
+                    </div>
+                  }
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                  @for (channel of plan.channels; track channel) {
+                    <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">
+                      {{ channel }}
+                    </span>
+                  }
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-3">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Strategic Alliances</span>
+                    <h4 class="font-headline-sm text-lg font-bold text-slate-900">{{ plan.partnerships.title }}</h4>
+                  </div>
+                  <p class="text-sm text-slate-600 leading-relaxed">{{ plan.partnerships.approach }}</p>
+                  <div class="flex flex-col gap-2 pt-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Priority Partner Targets</span>
+                    @for (target of plan.partnerships.targets; track target) {
+                      <div class="flex items-center gap-2 text-sm font-medium text-slate-800">
+                        <span class="material-symbols-outlined text-[16px] text-sky-500">handshake</span>
+                        <span>{{ target }}</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+                <button type="button"
+                        (click)="openContact()"
+                        class="self-start px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer">
+                  <span>Propose Partnership</span>
+                  <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Phased Commercial Roadmap -->
+            <div class="bg-white rounded-2xl p-6 border border-pink-200/70 shadow-xs flex flex-col gap-5">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Staged Expansion</span>
+                <h4 class="font-headline-sm text-lg font-bold text-slate-900">Development &amp; Commercial Roadmap</h4>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                @for (stage of plan.roadmap; track stage.phase) {
+                  <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex flex-col gap-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider">
+                        {{ stage.phase }}
+                      </span>
+                    </div>
+                    <h5 class="text-sm font-bold text-slate-900">{{ stage.title }}</h5>
+                    <p class="text-xs text-pink-700 font-medium">{{ stage.objective }}</p>
+                    <ul class="flex flex-col gap-1.5 pt-2 border-t border-slate-200/60">
+                      @for (del of stage.deliverables; track del) {
+                        <li class="text-xs text-slate-600 flex items-start gap-1.5">
+                          <span class="material-symbols-outlined text-[14px] text-pink-500 shrink-0 mt-0.5">chevron_right</span>
+                          <span>{{ del }}</span>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- First 90-Day Execution Plan -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Immediate Execution</span>
+                  <h4 class="font-headline-sm text-lg font-bold text-slate-900">First 90-Day Action Plan</h4>
+                </div>
+                <span class="text-xs font-semibold text-slate-500">30 / 60 / 90 Milestones</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                @for (win of plan.first90Days; track win.window) {
+                  <div class="p-5 rounded-2xl bg-[#fffafd] border border-pink-200/70 flex flex-col gap-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-pink-600">{{ win.window }}</span>
+                    <h5 class="text-base font-bold text-slate-900">{{ win.title }}</h5>
+                    <ul class="flex flex-col gap-2">
+                      @for (item of win.focus; track item) {
+                        <li class="text-xs text-slate-700 flex items-start gap-2 leading-relaxed">
+                          <span class="material-symbols-outlined text-[15px] text-emerald-600 shrink-0 mt-0.5">task_alt</span>
+                          <span>{{ item }}</span>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- SECTION 5: KPIS, GOVERNANCE & RISKS -->
+        @if (showSection('governance')) {
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">verified_user</span>
+              </span>
+              <h3 class="font-headline-md text-xl sm:text-2xl font-bold text-slate-900">KPIs, Regulatory Governance &amp; Risk Mitigation</h3>
+            </div>
+
+            <!-- KPIs Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              @for (kpiGroup of plan.kpis; track kpiGroup.category) {
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col gap-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-900 pb-2 border-b border-slate-100">
+                    {{ kpiGroup.category }}
+                  </span>
+                  <ul class="flex flex-col gap-2">
+                    @for (metric of kpiGroup.metrics; track metric) {
+                      <li class="text-xs sm:text-sm text-slate-700 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-pink-500 shrink-0"></span>
+                        <span>{{ metric }}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+
+            <!-- Compliance & Risks -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-amber-200/80 shadow-xs flex flex-col gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-amber-600 text-[20px]">gavel</span>
+                  <h4 class="font-headline-sm text-lg font-bold text-slate-900">Compliance &amp; Commercial Guardrails</h4>
+                </div>
+                <ul class="flex flex-col gap-3">
+                  @for (rule of plan.complianceAndGovernance; track rule) {
+                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <span class="material-symbols-outlined text-[16px] text-amber-600 shrink-0 mt-0.5">shield</span>
+                      <span>{{ rule }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-rose-500 text-[20px]">warning</span>
+                  <h4 class="font-headline-sm text-lg font-bold text-slate-900">Strategic Risks &amp; Mitigations</h4>
+                </div>
+                <div class="flex flex-col gap-3">
+                  @for (item of plan.risks; track item.risk) {
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col gap-1">
+                      <span class="text-xs font-bold text-slate-900">{{ item.risk }}</span>
+                      <p class="text-xs text-slate-600 leading-relaxed">
+                        <span class="font-semibold text-emerald-700">Mitigation:</span> {{ item.mitigation }}
+                      </p>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+      </div>
+    </section>
+  }
+
+  <!-- Portfolio-Wide Company Biz Dev Directory -->
+  <section id="portfolio-bizdev" class="w-full py-16 bg-white border-t border-pink-200/60">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col gap-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-pink-200/50 pb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 text-pink-700 border border-pink-200 text-xs font-bold uppercase tracking-wider mb-2">
+            <span class="material-symbols-outlined text-[15px]">apartment</span>
+            <span>All Portfolio Companies</span>
+          </span>
+          <h2 class="font-headline-lg text-slate-900 font-bold tracking-tight">
+            Portfolio-Wide Biz Dev &amp; Partnership Ledger
+          </h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+            Commercialization models and partnership priorities across every ZoeWave venture. Open full business plans for flagship ventures or request a dedicated partnership brief for any company.
+          </p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="relative w-full md:w-80">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+          <input type="text"
+                 [value]="matrixSearch()"
+                 (input)="onMatrixSearch($event)"
+                 placeholder="Filter by company, sector, or partner..."
+                 class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-pink-400 focus:bg-white transition-colors" />
+          @if (matrixSearch()) {
+            <button type="button"
+                    (click)="clearMatrixSearch()"
+                    aria-label="Clear filter"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">close</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        @for (item of filteredPortfolioMatrix(); track item.companyId) {
+          <article class="rounded-2xl p-5 bg-[#fffafd] border border-pink-200/70 hover:border-pink-300 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900 leading-tight">{{ item.companyName }}</h3>
+                  <span class="text-xs font-medium text-slate-500">{{ item.sector }}</span>
+                </div>
+                @if (item.bizDevPlanId) {
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                    Full Plan Live
+                  </span>
+                } @else {
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200 shrink-0">
+                    Partner Brief
+                  </span>
+                }
+              </div>
+
+              <div class="text-xs text-slate-700 leading-relaxed">
+                <span class="font-bold text-slate-900">Commercial Model:</span> {{ item.commercialModel }}
+              </div>
+              <div class="text-xs text-slate-600 leading-relaxed">
+                <span class="font-bold text-slate-800">Partnerships:</span> {{ item.partnershipFocus }}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-pink-100 flex items-center justify-between gap-2">
+              @if (item.bizDevPlanId; as planId) {
+                <button type="button"
+                        (click)="selectPlan(planId, true)"
+                        class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 hover:opacity-95 text-white text-xs font-bold flex items-center gap-1 cursor-pointer shadow-xs">
+                  <span>Open Full Biz Dev Plan</span>
+                  <span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                </button>
+              } @else {
+                <button type="button"
+                        (click)="openContact()"
+                        class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-pink-50 text-slate-800 border border-pink-200 text-xs font-semibold flex items-center gap-1 cursor-pointer">
+                  <span>Request Biz Dev Brief</span>
+                  <span class="material-symbols-outlined text-[14px] text-pink-500">mail</span>
+                </button>
+              }
+
+              <button type="button"
+                      (click)="inspectVentureById(item.companyId)"
+                      class="text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-0.5 cursor-pointer">
+                <span>Specs</span>
+                <span class="material-symbols-outlined text-[14px]">info</span>
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+</div>
