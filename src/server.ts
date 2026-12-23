@@ -6,13 +6,7 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import {join} from 'node:path';
-import {
-  buildContactEmailContent,
-  CONTACT_FROM_EMAIL,
-  CONTACT_FROM_NAME,
-  CONTACT_TO_EMAIL,
-  parseAndValidateContactPayload,
-} from './app/data/contact-email';
+import {parseAndValidateContactPayload} from './app/data/contact-email';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -25,7 +19,6 @@ const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const RATE_LIMIT_MAX_TRACKED_IPS = 1000;
 const contactRateLimitMap = new Map<string, {count: number; resetAt: number}>();
-const CLOUDFLARE_ACCOUNT_ID_PATTERN = /^[a-f0-9]{32}$/i;
 
 function isRateLimited(clientIp: string): boolean {
   const now = Date.now();
@@ -44,7 +37,7 @@ function isRateLimited(clientIp: string): boolean {
   return false;
 }
 
-app.post('/api/contact', express.json({limit: '16kb'}), async (req, res) => {
+app.post('/api/contact', express.json({limit: '16kb'}), (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
 
   const clientIp = req.ip || 'unknown';
@@ -70,88 +63,12 @@ app.post('/api/contact', express.json({limit: '16kb'}), async (req, res) => {
     return;
   }
 
-  const accountId = (process.env['CLOUDFLARE_ACCOUNT_ID'] || '').trim();
-  const apiToken = (process.env['CLOUDFLARE_EMAIL_API_TOKEN'] || '').trim();
-
-  if (!accountId || !apiToken) {
-    res.status(503).json({
-      ok: false,
-      code: 'E_CLOUDFLARE_ENV_REQUIRED',
-      error:
-        'Live email sending uses the Cloudflare Workers EMAIL binding in production. To send live emails from this Node preview server, configure CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_EMAIL_API_TOKEN in server environment secrets.',
-    });
-    return;
-  }
-
-  if (!CLOUDFLARE_ACCOUNT_ID_PATTERN.test(accountId)) {
-    res.status(500).json({
-      ok: false,
-      error: 'CLOUDFLARE_ACCOUNT_ID is not in a valid 32-character Cloudflare account ID format.',
-    });
-    return;
-  }
-
-  const {subject, text, html} = buildContactEmailContent(validation.data);
-
-  try {
-    const cfResponse = await fetch(
-      `https://api.cloudflare.com/client/v4/accounts/${accountId}/email/sending/send`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: {
-            email: CONTACT_FROM_EMAIL,
-            name: CONTACT_FROM_NAME,
-          },
-          to: CONTACT_TO_EMAIL,
-          reply_to: {
-            email: validation.data.email,
-            name: validation.data.name,
-          },
-          subject,
-          text,
-          html,
-        }),
-      },
-    );
-
-    const cfJson = (await cfResponse.json().catch(() => null)) as {
-      success?: boolean;
-      result?: {message_id?: string; messageId?: string};
-      errors?: {code?: number | string; message?: string}[];
-    } | null;
-
-    if (!cfResponse.ok || (cfJson && cfJson.success === false)) {
-      const firstError = cfJson?.errors?.[0];
-      const status = cfResponse.status === 403 ? 403 : 502;
-      res.status(status).json({
-        ok: false,
-        code: firstError?.code ? String(firstError.code) : 'E_EMAIL_SEND_FAILED',
-        error:
-          status === 403
-            ? 'Recipient developer@ylabz.com must be verified in Cloudflare Email Service on the Workers Free plan.'
-            : 'Unable to dispatch email via Cloudflare Email Service. Please verify domain onboarding and credentials.',
-      });
-      return;
-    }
-
-    res.status(200).json({
-      ok: true,
-      messageId: cfJson?.result?.messageId || cfJson?.result?.message_id || null,
-      from: CONTACT_FROM_EMAIL,
-      to: CONTACT_TO_EMAIL,
-      provider: 'cloudflare-email-service',
-    });
-  } catch {
-    res.status(502).json({
-      ok: false,
-      error: 'Network error while contacting Cloudflare Email Service. Please try again shortly.',
-    });
-  }
+  res.status(503).json({
+    ok: false,
+    code: 'E_WORKERS_RUNTIME_REQUIRED',
+    error:
+      'Live email dispatch from contact@zoewave.com to developer@ylabz.com runs via the Cloudflare Workers EMAIL binding once deployed with Wrangler.',
+  });
 });
 
 /**

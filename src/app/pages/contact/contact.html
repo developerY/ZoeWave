@@ -6,11 +6,6 @@
         <span class="material-symbols-outlined text-[16px] text-pink-500">mail</span>
         <span class="font-semibold text-slate-800">ZoeWave Executive Office • Direct Inquiry Dispatch</span>
       </div>
-      <div class="hidden md:flex items-center gap-3 text-xs text-slate-600 font-medium">
-        <span>contact&#64;zoewave.com</span>
-        <span>→</span>
-        <span class="text-slate-800 font-semibold">developer&#64;ylabz.com</span>
-      </div>
     </div>
   </div>
 
@@ -33,44 +28,8 @@
               Initiate <span class="text-slate-500 font-semibold">Collaboration</span>
             </h1>
             <p class="font-body-lg text-slate-600 leading-relaxed text-base">
-              Reach the ZoeWave Executive Office, YLabZ research team, and G.N.Seven design studio directly. Messages submitted here are dispatched live via Cloudflare Email Service with direct reply routing back to your inbox.
+              Reach the ZoeWave Executive Office, YLabZ research team, and G.N.Seven design studio directly. Share your collaboration, partnership, or R&amp;D inquiry and our team will reply to your email address.
             </p>
-          </div>
-
-          <div class="bg-white/95 rounded-2xl p-6 border border-pink-200/70 shadow-xs flex flex-col gap-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Direct Channels</span>
-
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-xl bg-pink-50 text-pink-600 border border-pink-200/60 flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[18px]">outbox</span>
-              </div>
-              <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Dispatch Address</div>
-                <div class="text-sm font-semibold text-slate-900">contact&#64;zoewave.com</div>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 border border-purple-200/60 flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[18px]">inbox</span>
-              </div>
-              <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Engineering &amp; Ventures Inbox</div>
-                <div class="text-sm font-semibold text-slate-900">developer&#64;ylabz.com</div>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 border border-sky-200/60 flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[18px]">handshake</span>
-              </div>
-              <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Collaboration Tracks</div>
-                <p class="text-xs text-slate-600 leading-relaxed mt-0.5">
-                  Joint R&amp;D with YLabZ, product &amp; hardware prototyping at G.N.Seven, venture partnerships, commercial growth, and speaking engagements.
-                </p>
-              </div>
-            </div>
           </div>
 
           <div class="flex flex-wrap gap-3">
@@ -98,13 +57,8 @@
                 </div>
                 <h2 class="font-headline-md text-2xl text-slate-900 font-bold">Inquiry Dispatched</h2>
                 <p class="font-body-md text-slate-600 max-w-md leading-relaxed">
-                  Your message has been delivered from <span class="font-semibold text-slate-800">contact&#64;zoewave.com</span> to <span class="font-semibold text-slate-800">developer&#64;ylabz.com</span>. Replies will route directly back to your email address.
+                  Thank you for reaching out to ZoeWave Enterprises. Our team will review your note and reply directly to your email address.
                 </p>
-                @if (deliveryMessageId()) {
-                  <span class="text-xs font-mono text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
-                    Message ID: {{ deliveryMessageId() }}
-                  </span>
-                }
                 <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
                   <button type="button"
                           (click)="resetForm()"

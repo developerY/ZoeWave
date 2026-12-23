@@ -16,7 +16,6 @@ export class Contact {
   isSubmitting = signal(false);
   isSubmitted = signal(false);
   errorMessage = signal<string | null>(null);
-  deliveryMessageId = signal<string | null>(null);
 
   contactForm = new FormGroup({
     name: new FormControl('', {
@@ -74,7 +73,6 @@ export class Contact {
       return;
     }
 
-    this.deliveryMessageId.set(result.messageId ?? null);
     this.isSubmitted.set(true);
   }
 
@@ -89,6 +87,5 @@ export class Contact {
     });
     this.isSubmitted.set(false);
     this.errorMessage.set(null);
-    this.deliveryMessageId.set(null);
   }
 }

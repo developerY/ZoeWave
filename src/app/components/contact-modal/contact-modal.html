@@ -36,13 +36,8 @@
             </div>
             <h3 class="font-headline-md text-slate-900 font-bold">Transmission Dispatched</h3>
             <p class="font-body-md text-slate-600 max-w-sm">
-              Your inquiry has been delivered from <span class="font-semibold text-slate-800">contact&#64;zoewave.com</span> to <span class="font-semibold text-slate-800">developer&#64;ylabz.com</span>. Our team will reply directly to your email address.
+              Thank you for reaching out to ZoeWave Enterprises. Our team will review your note and reply directly to your email address.
             </p>
-            @if (deliveryMessageId()) {
-              <span class="text-xs font-mono text-slate-500 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">
-                Reference: {{ deliveryMessageId() }}
-              </span>
-            }
             <div class="flex items-center gap-3 pt-4">
               <button type="button" 
                       (click)="resetForm()"
