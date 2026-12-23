@@ -1,9 +1,20 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "zoewave",
-  "compatibility_date": "2026-11-07",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-24",
   "assets": {
     "directory": "./dist/app/browser",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "developer@ylabz.com"
+    }
+  ]
 }

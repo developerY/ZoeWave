@@ -31,6 +31,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/believe/believe').then(m => m.Believe)
   },
   {
+    path: 'contact',
+    loadComponent: () => import('./pages/contact/contact').then(m => m.Contact)
+  },
+  {
     path: 'people',
     pathMatch: 'full',
     redirectTo: 'people/ash'

@@ -10,6 +10,12 @@ import {
   CompanyItem,
   BeliefItem
 } from './zoewave-logic';
+import {
+  buildContactEmailContent,
+  CONTACT_FROM_EMAIL,
+  CONTACT_TO_EMAIL,
+  parseAndValidateContactPayload,
+} from './contact-email';
 
 test('filterProjects returns all projects when category is "all"', () => {
   const sample: ProjectItem[] = [
@@ -70,4 +76,37 @@ test('validateContactSubmission verifies inputs', () => {
   assert.equal(validateContactSubmission('Ash', 'invalid-email', 'Valid message body text').valid, false);
   assert.equal(validateContactSubmission('Ash', 'ash@zoewave.com', 'short').valid, false);
   assert.equal(validateContactSubmission('Ash', 'ash@zoewave.com', 'Excited to discuss joint ventures and R&D!').valid, true);
+});
+
+test('parseAndValidateContactPayload sanitizes headers, enforces allowlisted topics, and catches honeypot', () => {
+  assert.equal(CONTACT_FROM_EMAIL, 'contact@zoewave.com');
+  assert.equal(CONTACT_TO_EMAIL, 'developer@ylabz.com');
+
+  const trap = parseAndValidateContactPayload({
+    name: 'Bot',
+    email: 'bot@example.com',
+    message: 'Spam message payload here',
+    website: 'https://spam.invalid',
+  });
+  assert.equal(trap.ok, true);
+  assert.equal(trap.isSpamTrap, true);
+
+  const valid = parseAndValidateContactPayload({
+    name: 'Elena\r\nBcc: evil@example.com',
+    email: 'elena@partner.com',
+    organization: 'Deep Tech\nLab',
+    topic: 'Unknown Topic',
+    message: 'Hello <script>alert(1)</script>\nLet us collaborate.',
+  });
+  assert.equal(valid.ok, true);
+  assert.equal(valid.isSpamTrap, false);
+  assert.ok(valid.data);
+  assert.equal(valid.data.name.includes('\r'), false);
+  assert.equal(valid.data.name.includes('\n'), false);
+  assert.equal(valid.data.topic, 'General Inquiry');
+
+  const built = buildContactEmailContent(valid.data, '2026-12-22T00:00:00.000Z');
+  assert.equal(built.html.includes('<script>'), false);
+  assert.equal(built.html.includes('&lt;script&gt;'), true);
+  assert.equal(built.text.includes('elena@partner.com'), true);
 });
